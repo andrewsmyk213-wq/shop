@@ -1,8 +1,16 @@
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
+import CatalogPage from "./pages/CatalogPage.jsx";
+import ProductPage from "./pages/ProductPage.jsx";
+
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-2xl font-semibold">Shop</h1>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<CatalogPage />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
+      </Route>
+    </Routes>
   );
 }
 
