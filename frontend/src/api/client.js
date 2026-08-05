@@ -42,4 +42,22 @@ async function post(path, body) {
   return handleResponse(response);
 }
 
-export const apiClient = { get, post };
+async function patch(path, body) {
+  const response = await fetch(buildUrl(path), {
+    method: "PATCH",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return handleResponse(response);
+}
+
+async function del(path) {
+  const response = await fetch(buildUrl(path), {
+    method: "DELETE",
+    credentials: "include",
+  });
+  return handleResponse(response);
+}
+
+export const apiClient = { get, post, patch, del };

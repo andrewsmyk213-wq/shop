@@ -1,12 +1,21 @@
 import { useMemo, useState } from "react";
+import { useCart } from "../../cart/useCart.js";
 import ColorSwatches from "./ColorSwatches.jsx";
 import SizeSelector from "./SizeSelector.jsx";
 
 const LOW_STOCK_THRESHOLD = 5;
 
-function VariantPicker({ variants }) {
+function primaryImageUrl(images) {
+  if (!images || images.length === 0) return null;
+  return [...images].sort((a, b) => a.position - b.position)[0].url;
+}
+
+function VariantPicker({ product, variants }) {
+  const { addItem } = useCart();
   const [selectedColor, setSelectedColor] = useState(null);
   const [selectedSize, setSelectedSize] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const colors = useMemo(() => {
     const seen = new Map();
@@ -43,7 +52,38 @@ function VariantPicker({ variants }) {
 
   function handleAddToCart() {
     if (!selectedVariant) return;
-    console.log("Add to cart - variant id:", selectedVariant.id);
+    setStatus("pending");
+    setErrorMessage(null);
+
+    addItem(
+      {
+        variantId: selectedVariant.id,
+        quantity: 1,
+        product: {
+          id: product.id,
+          slug: product.slug,
+          name: product.name,
+          priceCents: product.price_cents,
+          currency: product.currency,
+          imageUrl: primaryImageUrl(product.images),
+        },
+        variant: {
+          size: selectedVariant.size,
+          color: selectedVariant.color,
+          stockQuantity: selectedVariant.stock_quantity,
+        },
+      },
+      {
+        onSuccess: () => {
+          setStatus("added");
+          window.setTimeout(() => setStatus(null), 2000);
+        },
+        onError: (error) => {
+          setStatus("error");
+          setErrorMessage(error?.message || "Could not add to cart");
+        },
+      }
+    );
   }
 
   const lowStock =
@@ -58,12 +98,14 @@ function VariantPicker({ variants }) {
 
       <button
         type="button"
-        disabled={!selectedColor || !selectedSize}
+        disabled={!selectedColor || !selectedSize || status === "pending"}
         onClick={handleAddToCart}
         className="w-full rounded bg-black py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
       >
-        Add to cart
+        {status === "pending" ? "Adding…" : status === "added" ? "Added ✓" : "Add to cart"}
       </button>
+
+      {status === "error" && <p className="text-sm text-red-600">{errorMessage}</p>}
     </div>
   );
 }

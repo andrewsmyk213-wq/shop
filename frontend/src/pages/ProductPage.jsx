@@ -33,7 +33,7 @@ function ProductPage() {
         <ImageGallery images={product.images} productName={product.name} />
         <div>
           <ProductInfo product={product} />
-          <VariantPicker variants={product.variants} />
+          <VariantPicker product={product} variants={product.variants} />
         </div>
       </div>
     </div>

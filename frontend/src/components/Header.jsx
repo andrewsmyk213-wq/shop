@@ -3,12 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchCategories } from "../api/categories.js";
 import { useCurrentUser } from "../features/auth/useCurrentUser.js";
 import { useLogoutMutation } from "../features/auth/useLogoutMutation.js";
+import { useCart } from "../features/cart/useCart.js";
+import { useCartUiStore } from "../store/cartUiStore.js";
 
 function Header() {
   const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   const { data: user } = useCurrentUser();
   const logoutMutation = useLogoutMutation();
   const navigate = useNavigate();
+  const { itemCount } = useCart();
+  const openCart = useCartUiStore((state) => state.open);
 
   function handleLogout() {
     logoutMutation.mutate(undefined, { onSuccess: () => navigate("/") });
@@ -59,11 +63,16 @@ function Header() {
 
           <button
             type="button"
-            disabled
+            onClick={openCart}
             aria-label="Cart"
-            className="text-xl leading-none cursor-default opacity-70"
+            className="relative text-xl leading-none hover:opacity-70"
           >
             🛒
+            {itemCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium text-white">
+                {itemCount}
+              </span>
+            )}
           </button>
         </div>
       </div>
