@@ -11,15 +11,35 @@ function buildUrl(path, params) {
   return url;
 }
 
-async function get(path, params) {
-  const response = await fetch(buildUrl(path, params));
+function errorMessage(body, status) {
+  if (typeof body?.detail === "string") return body.detail;
+  return `Request failed with status ${status}`;
+}
+
+async function handleResponse(response) {
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const error = new Error(body?.detail || `Request failed with status ${response.status}`);
+    const error = new Error(errorMessage(body, response.status));
     error.status = response.status;
     throw error;
   }
+  if (response.status === 204) return null;
   return response.json();
 }
 
-export const apiClient = { get };
+async function get(path, params) {
+  const response = await fetch(buildUrl(path, params), { credentials: "include" });
+  return handleResponse(response);
+}
+
+async function post(path, body) {
+  const response = await fetch(buildUrl(path), {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return handleResponse(response);
+}
+
+export const apiClient = { get, post };
