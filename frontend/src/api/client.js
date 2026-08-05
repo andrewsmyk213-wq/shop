@@ -15,7 +15,9 @@ async function get(path, params) {
   const response = await fetch(buildUrl(path, params));
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.detail || `Request failed with status ${response.status}`);
+    const error = new Error(body?.detail || `Request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
