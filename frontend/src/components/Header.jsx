@@ -40,6 +40,9 @@ function Header() {
         <div className="flex items-center gap-4 text-sm">
           {user ? (
             <>
+              <Link to="/orders" className="text-gray-700 hover:text-black">
+                Orders
+              </Link>
               <span className="text-gray-700">{user.full_name}</span>
               <button
                 type="button"

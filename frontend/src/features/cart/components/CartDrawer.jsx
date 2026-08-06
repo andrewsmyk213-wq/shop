@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCartUiStore } from "../../../store/cartUiStore.js";
 import { useCart } from "../useCart.js";
 import CartLineItem from "./CartLineItem.jsx";
@@ -61,6 +62,13 @@ function CartDrawer() {
               <span>Subtotal</span>
               <span>{formatPrice(subtotalCents, currency)}</span>
             </div>
+            <Link
+              to="/checkout"
+              onClick={close}
+              className="mt-3 block w-full rounded bg-black py-2.5 text-center text-sm font-medium text-white"
+            >
+              Checkout
+            </Link>
           </div>
         )}
       </div>

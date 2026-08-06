@@ -1,7 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useCurrentUser } from "../features/auth/useCurrentUser.js";
 
-// Not wired into any route yet — ready for /orders once that page exists.
 function ProtectedRoute() {
   const { data: user, isLoading } = useCurrentUser();
 
