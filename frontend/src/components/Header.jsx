@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { fetchCategories } from "../api/categories.js";
@@ -14,15 +15,30 @@ function Header() {
   const { itemCount } = useCart();
   const openCart = useCartUiStore((state) => state.open);
 
+  const [isBumping, setIsBumping] = useState(false);
+  const previousCount = useRef(itemCount);
+
+  useEffect(() => {
+    if (itemCount > previousCount.current) {
+      setIsBumping(true);
+      const timeout = window.setTimeout(() => setIsBumping(false), 300);
+      previousCount.current = itemCount;
+      return () => window.clearTimeout(timeout);
+    }
+    previousCount.current = itemCount;
+  }, [itemCount]);
+
   function handleLogout() {
     logoutMutation.mutate(undefined, { onSuccess: () => navigate("/") });
   }
 
   return (
-    <header className="border-b border-gray-200">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
-        <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-          <span className="flex h-7 w-7 items-center justify-center rounded bg-black text-sm text-white">S</span>
+        <Link to="/" className="group flex items-center gap-2 text-xl font-bold tracking-tight">
+          <span className="flex h-7 w-7 items-center justify-center rounded bg-black text-sm text-white transition-transform duration-200 group-hover:scale-105">
+            S
+          </span>
           SHOP
         </Link>
 
@@ -31,7 +47,7 @@ function Header() {
             <Link
               key={category.slug}
               to={`/?category=${category.slug}`}
-              className="text-gray-700 hover:text-black"
+              className="relative text-gray-700 hover:text-black after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-black after:transition-all after:duration-200 hover:after:w-full"
             >
               {category.name}
             </Link>
@@ -74,11 +90,15 @@ function Header() {
             type="button"
             onClick={openCart}
             aria-label="Cart"
-            className="relative text-xl leading-none hover:opacity-70"
+            className="relative text-xl leading-none transition-transform duration-200 hover:scale-110 active:scale-95"
           >
             🛒
             {itemCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium text-white">
+              <span
+                className={`absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium text-white ${
+                  isBumping ? "animate-bump" : ""
+                }`}
+              >
                 {itemCount}
               </span>
             )}

@@ -94,18 +94,22 @@ function VariantPicker({ product, variants }) {
       <ColorSwatches colors={colors} selected={selectedColor} onSelect={handleSelectColor} />
       <SizeSelector sizes={sizes} selected={selectedSize} getState={sizeState} onSelect={setSelectedSize} />
 
-      {lowStock && <p className="text-sm text-amber-600">Only {selectedVariant.stock_quantity} left</p>}
+      {lowStock && (
+        <p className="animate-fade-in text-sm text-amber-600">Only {selectedVariant.stock_quantity} left</p>
+      )}
 
       <button
         type="button"
         disabled={!selectedColor || !selectedSize || status === "pending"}
         onClick={handleAddToCart}
-        className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+        className={`w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${
+          status === "added" ? "animate-scale-in" : ""
+        }`}
       >
         {status === "pending" ? "Adding…" : status === "added" ? "Added ✓" : "Add to cart"}
       </button>
 
-      {status === "error" && <p className="text-sm text-red-600">{errorMessage}</p>}
+      {status === "error" && <p className="animate-fade-in text-sm text-red-600">{errorMessage}</p>}
     </div>
   );
 }

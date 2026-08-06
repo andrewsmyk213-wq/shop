@@ -15,8 +15,13 @@ function ImageGallery({ images, productName }) {
 
   return (
     <div>
-      <div className="aspect-square overflow-hidden rounded-lg bg-gray-100">
-        <img src={active.url} alt={active.alt_text || productName} className="h-full w-full object-cover" />
+      <div className="aspect-square overflow-hidden rounded-lg bg-gray-100 shadow-sm">
+        <img
+          key={active.url}
+          src={active.url}
+          alt={active.alt_text || productName}
+          className="h-full w-full animate-fade-in object-cover"
+        />
       </div>
 
       {sorted.length > 1 && (
@@ -28,8 +33,10 @@ function ImageGallery({ images, productName }) {
               onClick={() => setActiveIndex(index)}
               aria-label={`Show image ${index + 1}`}
               className={[
-                "h-16 w-16 flex-shrink-0 overflow-hidden rounded border-2",
-                index === activeIndex ? "border-black" : "border-transparent hover:border-gray-300",
+                "h-16 w-16 flex-shrink-0 overflow-hidden rounded border-2 transition-all duration-200",
+                index === activeIndex
+                  ? "border-black"
+                  : "border-transparent opacity-80 hover:border-gray-300 hover:opacity-100",
               ].join(" ")}
             >
               <img src={image.url} alt="" className="h-full w-full object-cover" />

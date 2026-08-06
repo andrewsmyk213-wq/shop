@@ -190,7 +190,7 @@ function AdminProductFormPage() {
           <button
             type="submit"
             disabled={createMutation.isPending || updateMutation.isPending}
-            className="rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+            className="rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98] disabled:opacity-50"
           >
             {isNew ? "Create product" : "Save changes"}
           </button>

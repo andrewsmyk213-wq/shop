@@ -21,11 +21,11 @@ function SizeSelector({ sizes, selected, getState, onSelect }) {
               title={TOOLTIP_BY_STATE[state]}
               aria-pressed={selected === size}
               className={[
-                "min-w-[2.5rem] rounded border px-3 py-1.5 text-sm",
-                selected === size ? "border-black bg-black text-white" : "border-gray-300",
+                "min-w-[2.5rem] rounded border px-3 py-1.5 text-sm transition-all duration-200",
+                selected === size ? "border-black bg-black text-white shadow-soft" : "border-gray-300",
                 disabled
                   ? "cursor-not-allowed border-gray-200 text-gray-300 line-through"
-                  : "hover:border-black",
+                  : "hover:border-black hover:-translate-y-0.5 active:translate-y-0",
               ].join(" ")}
             >
               {size}

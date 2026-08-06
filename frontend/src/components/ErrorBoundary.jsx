@@ -23,7 +23,7 @@ class ErrorBoundary extends Component {
         <button
           type="button"
           onClick={() => window.location.assign("/")}
-          className="mt-6 rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+          className="mt-6 rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98]"
         >
           Back to home
         </button>

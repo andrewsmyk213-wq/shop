@@ -13,7 +13,7 @@ function OrderListItem({ order }) {
   return (
     <Link
       to={`/orders/${order.id}`}
-      className="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-4 hover:border-gray-300"
+      className="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-elevated"
     >
       <div>
         <p className="text-sm font-medium">Order #{order.id}</p>

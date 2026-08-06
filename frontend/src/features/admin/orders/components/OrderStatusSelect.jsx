@@ -55,7 +55,7 @@ function OrderStatusSelect({ orderId, currentStatus }) {
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+        className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98] disabled:opacity-50"
       >
         Update status
       </button>

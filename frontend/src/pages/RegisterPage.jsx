@@ -35,7 +35,7 @@ function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-sm px-4 py-10">
+    <div className="mx-auto max-w-sm px-4 py-10 animate-fade-in">
       <h1 className="text-xl font-semibold">Create an account</h1>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -104,7 +104,7 @@ function RegisterPage() {
         <button
           type="submit"
           disabled={registerMutation.isPending}
-          className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98] disabled:opacity-50"
         >
           {registerMutation.isPending ? "Creating account…" : "Create account"}
         </button>

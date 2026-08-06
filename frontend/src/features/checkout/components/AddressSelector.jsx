@@ -23,8 +23,10 @@ function AddressSelector({ addresses, selection, onChange }) {
           {addresses.map((address) => (
             <label
               key={address.id}
-              className={`flex cursor-pointer items-start gap-3 rounded border px-3 py-3 text-sm ${
-                selection.addressId === address.id ? "border-black" : "border-gray-200"
+              className={`flex cursor-pointer items-start gap-3 rounded border px-3 py-3 text-sm transition-all duration-200 ${
+                selection.addressId === address.id
+                  ? "border-black shadow-soft"
+                  : "border-gray-200 hover:border-gray-300"
               }`}
             >
               <input

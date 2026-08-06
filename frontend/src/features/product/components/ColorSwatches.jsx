@@ -11,8 +11,10 @@ function ColorSwatches({ colors, selected, onSelect }) {
             onClick={() => onSelect(color.name)}
             aria-pressed={selected === color.name}
             className={[
-              "h-8 w-8 rounded-full border-2",
-              selected === color.name ? "border-black" : "border-transparent hover:border-gray-300",
+              "h-8 w-8 rounded-full border-2 transition-all duration-200 hover:scale-110 active:scale-95",
+              selected === color.name
+                ? "border-black shadow-soft"
+                : "border-transparent hover:border-gray-300",
             ].join(" ")}
             style={{ backgroundColor: color.hex || "#e5e5e5" }}
           >

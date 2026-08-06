@@ -48,7 +48,7 @@ function CartDrawer() {
           <Link
             to="/checkout"
             onClick={close}
-            className="mt-3 block w-full rounded bg-black py-2.5 text-center text-sm font-medium text-white hover:bg-gray-800"
+            className="mt-3 block w-full rounded bg-black py-2.5 text-center text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98]"
           >
             Checkout
           </Link>

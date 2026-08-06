@@ -12,7 +12,7 @@ function OrdersPage() {
   usePageMeta("Order history", "View your past orders and their status.");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
       <h1 className="text-xl font-semibold">Order history</h1>
 
       {isLoading && <LoadingState message="Loading orders…" />}
@@ -30,7 +30,7 @@ function OrdersPage() {
             action={
               <Link
                 to="/"
-                className="mt-4 rounded border border-gray-300 px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
+                className="mt-4 rounded border border-gray-300 px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-50 active:translate-y-0"
               >
                 Start shopping
               </Link>

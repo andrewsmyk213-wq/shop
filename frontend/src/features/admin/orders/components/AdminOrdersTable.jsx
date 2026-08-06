@@ -25,7 +25,7 @@ function AdminOrdersTable({ orders }) {
         </thead>
         <tbody className="divide-y divide-gray-100">
           {orders.map((order) => (
-            <tr key={order.id}>
+            <tr key={order.id} className="transition-colors duration-150 hover:bg-gray-50">
               <td className="px-4 py-2 font-medium">#{order.id}</td>
               <td className="px-4 py-2 text-gray-600">{order.user_email}</td>
               <td className="px-4 py-2 text-gray-600">{formatDate(order.created_at)}</td>

@@ -89,7 +89,7 @@ function CheckoutPage() {
 
   if (cartLoading || addressesQuery.isLoading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
         <LoadingState message="Loading checkout…" />
       </div>
     );
@@ -97,7 +97,7 @@ function CheckoutPage() {
 
   if (cartError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
         <ErrorState message="Couldn't load your cart." onRetry={refetch} />
       </div>
     );
@@ -105,7 +105,7 @@ function CheckoutPage() {
 
   if (addressesQuery.isError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
         <ErrorState message="Couldn't load your saved addresses." onRetry={() => addressesQuery.refetch()} />
       </div>
     );
@@ -113,13 +113,13 @@ function CheckoutPage() {
 
   if (items.length === 0 && phase === "form") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 py-24 text-center">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 animate-fade-slide-up py-24 text-center">
           <p className="text-lg font-medium text-gray-700">Your cart is empty</p>
           <p className="mt-1 text-sm text-gray-500">Add some items to your cart before checking out.</p>
           <Link
             to="/"
-            className="mt-4 rounded border border-gray-300 px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
+            className="mt-4 rounded border border-gray-300 px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-50 active:translate-y-0"
           >
             Continue shopping
           </Link>
@@ -130,8 +130,9 @@ function CheckoutPage() {
 
   if (phase === "processing") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <p className="text-lg font-medium">Processing your payment…</p>
+      <div className="mx-auto max-w-3xl animate-fade-slide-up px-4 py-24 text-center">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-black" />
+        <p className="mt-6 text-lg font-medium">Processing your payment…</p>
         <p className="mt-1 text-sm text-gray-500">This will only take a moment.</p>
       </div>
     );
@@ -139,14 +140,14 @@ function CheckoutPage() {
 
   if (phase === "failed") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-24 text-center">
+      <div className="mx-auto max-w-3xl px-4 animate-fade-slide-up py-24 text-center">
         <p className="text-lg font-medium text-red-700">Payment failed</p>
         <p className="mt-1 text-sm text-gray-500">
           Your card was declined and your order was not completed. No charge was made.
         </p>
         <Link
           to="/"
-          className="mt-4 inline-block rounded border border-gray-300 px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
+          className="mt-4 inline-block rounded border border-gray-300 px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-50 active:translate-y-0"
         >
           Back to shop
         </Link>
@@ -155,7 +156,7 @@ function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10 animate-fade-in">
       <h1 className="text-xl font-semibold">Checkout</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -178,7 +179,7 @@ function CheckoutPage() {
 
           <button
             type="submit"
-            className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 sm:w-auto sm:px-8"
+            className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 shadow-soft hover:shadow-elevated transition-all duration-200 active:scale-[0.98] sm:w-auto sm:px-8"
           >
             Place order
           </button>

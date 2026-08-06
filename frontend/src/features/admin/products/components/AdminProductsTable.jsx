@@ -19,7 +19,7 @@ function AdminProductsTable({ products }) {
         </thead>
         <tbody className="divide-y divide-gray-100">
           {products.map((product) => (
-            <tr key={product.id}>
+            <tr key={product.id} className="transition-colors duration-150 hover:bg-gray-50">
               <td className="px-4 py-2 font-medium">{product.name}</td>
               <td className="px-4 py-2 text-gray-600">{product.brand ?? "—"}</td>
               <td className="px-4 py-2">{formatPrice(product.price_cents, product.currency)}</td>

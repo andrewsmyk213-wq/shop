@@ -6,7 +6,7 @@ function CartLineItem({ line, onUpdateQuantity, onRemove }) {
   const atMaxStock = line.quantity >= line.stockQuantity;
 
   return (
-    <li className="flex gap-3 py-4">
+    <li className="flex animate-fade-slide-up gap-3 py-4">
       <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded bg-gray-100">
         {line.imageUrl ? (
           <img src={line.imageUrl} alt={line.productName} className="h-full w-full object-cover" />
@@ -30,7 +30,7 @@ function CartLineItem({ line, onUpdateQuantity, onRemove }) {
               onClick={() => onUpdateQuantity(line, line.quantity - 1)}
               disabled={line.quantity <= 1}
               aria-label="Decrease quantity"
-              className="h-6 w-6 rounded border border-gray-300 text-sm leading-none disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-6 w-6 rounded border border-gray-300 text-sm leading-none transition-all duration-150 hover:border-black hover:bg-gray-50 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-gray-300 disabled:hover:bg-transparent"
             >
               −
             </button>
@@ -41,19 +41,21 @@ function CartLineItem({ line, onUpdateQuantity, onRemove }) {
               disabled={atMaxStock}
               aria-label="Increase quantity"
               title={atMaxStock ? "No more in stock" : undefined}
-              className="h-6 w-6 rounded border border-gray-300 text-sm leading-none disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-6 w-6 rounded border border-gray-300 text-sm leading-none transition-all duration-150 hover:border-black hover:bg-gray-50 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-gray-300 disabled:hover:bg-transparent"
             >
               +
             </button>
           </div>
 
-          <button type="button" onClick={() => onRemove(line)} className="text-xs text-gray-500 hover:text-black">
+          <button
+            type="button"
+            onClick={() => onRemove(line)}
+            className="text-xs text-gray-500 hover:text-black"
+          >
             Remove
           </button>
         </div>
       </div>
-
-      <p className="whitespace-nowrap text-sm font-medium">{formatPrice(line.lineTotalCents, line.currency)}</p>
     </li>
   );
 }

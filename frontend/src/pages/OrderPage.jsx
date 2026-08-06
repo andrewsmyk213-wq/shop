@@ -27,7 +27,7 @@ function OrderPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
         <LoadingState message="Loading order…" />
       </div>
     );
@@ -35,7 +35,7 @@ function OrderPage() {
 
   if (isError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
         <ErrorState message="Couldn't load this order." onRetry={refetch} />
       </div>
     );
@@ -44,7 +44,7 @@ function OrderPage() {
   const isPaid = order.status === "paid";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="mx-auto max-w-3xl px-4 py-10 animate-fade-in">
       {isPaid && (
         <div className="mb-6 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
           Thanks for your order! A confirmation has been recorded.

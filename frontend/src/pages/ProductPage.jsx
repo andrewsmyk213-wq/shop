@@ -27,7 +27,7 @@ function ProductPage() {
   if (isError) {
     if (error?.status === 404) return <NotFoundState />;
     return (
-      <div className="mx-auto max-w-xl px-4 py-10">
+      <div className="mx-auto max-w-xl px-4 py-10 animate-fade-in">
         <ErrorState message={error?.message || "Failed to load this product."} onRetry={refetch} />
       </div>
     );
@@ -36,7 +36,7 @@ function ProductPage() {
   const breadcrumbTrail = buildBreadcrumb(categories, product.category_id);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="mx-auto max-w-6xl px-4 py-10 animate-fade-in">
       <Breadcrumb trail={breadcrumbTrail} productName={product.name} />
 
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2">

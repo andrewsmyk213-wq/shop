@@ -20,7 +20,7 @@ function CatalogPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 md:grid-cols-[240px_1fr]">
+    <div className="mx-auto grid max-w-7xl animate-fade-in grid-cols-1 gap-8 px-4 py-10 md:grid-cols-[240px_1fr]">
       <div className="hidden md:block">
         <FilterSidebar filters={filters} onChange={handleChange} onReset={resetFilters} />
       </div>
