@@ -58,6 +58,49 @@ class CreateOrderRequest(BaseModel):
     shipping_address_id: int
 
 
+class AdminOrderSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    user_email: str
+    status: OrderStatus
+    total_cents: int
+    currency: str
+    created_at: datetime
+    item_count: int
+
+
+class AdminOrderDetail(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    user_email: str
+    status: OrderStatus
+    ship_full_name: str
+    ship_line1: str
+    ship_line2: str | None
+    ship_city: str
+    ship_state: str | None
+    ship_postal_code: str
+    ship_country: str
+    ship_phone: str | None
+    subtotal_cents: int
+    shipping_cents: int
+    tax_cents: int
+    total_cents: int
+    currency: str
+    payment_intent_id: str | None
+    placed_at: datetime | None
+    created_at: datetime
+    items: list[OrderItemRead]
+
+
+class OrderStatusUpdateRequest(BaseModel):
+    status: OrderStatus
+
+
 class PayOrderRequest(BaseModel):
     card_number: str = Field(min_length=12, max_length=19)
     expiry: str = Field(min_length=4, max_length=10)

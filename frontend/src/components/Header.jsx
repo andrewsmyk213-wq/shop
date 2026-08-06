@@ -40,6 +40,11 @@ function Header() {
         <div className="flex items-center gap-4 text-sm">
           {user ? (
             <>
+              {user.is_admin && (
+                <Link to="/admin" className="text-gray-700 hover:text-black">
+                  Admin
+                </Link>
+              )}
               <Link to="/orders" className="text-gray-700 hover:text-black">
                 Orders
               </Link>

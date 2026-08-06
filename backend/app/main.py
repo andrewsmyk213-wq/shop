@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
 from app.api.v1.addresses import router as addresses_router
+from app.api.v1.admin.categories import router as admin_categories_router
+from app.api.v1.admin.orders import router as admin_orders_router
+from app.api.v1.admin.products import router as admin_products_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.cart import router as cart_router
 from app.api.v1.categories import router as categories_router
@@ -20,3 +23,6 @@ app.include_router(users_router, prefix="/api/v1")
 app.include_router(cart_router, prefix="/api/v1")
 app.include_router(addresses_router, prefix="/api/v1")
 app.include_router(orders_router, prefix="/api/v1")
+app.include_router(admin_products_router, prefix="/api/v1/admin")
+app.include_router(admin_categories_router, prefix="/api/v1/admin")
+app.include_router(admin_orders_router, prefix="/api/v1/admin")
