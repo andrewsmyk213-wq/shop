@@ -1,6 +1,6 @@
 function ProductDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl animate-pulse px-4 py-8">
+    <div className="mx-auto max-w-6xl animate-pulse px-4 py-10">
       <div className="h-4 w-48 rounded bg-gray-200" />
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>

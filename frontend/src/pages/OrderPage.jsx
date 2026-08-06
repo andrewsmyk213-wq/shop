@@ -1,6 +1,9 @@
 import { Link, useParams } from "react-router-dom";
+import ErrorState from "../components/ErrorState.jsx";
+import LoadingState from "../components/LoadingState.jsx";
 import { useOrderQuery } from "../features/orders/useOrderQuery.js";
 import OrderStatusBadge from "../features/orders/components/OrderStatusBadge.jsx";
+import { usePageMeta } from "../hooks/usePageMeta.js";
 
 function formatPrice(cents, currency) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format(cents / 100);
@@ -20,17 +23,20 @@ function OrderPage() {
   const { id } = useParams();
   const { data: order, isLoading, isError, refetch } = useOrderQuery(id);
 
+  usePageMeta(order ? `Order #${order.id}` : "Order", "View your order details, shipping address, and status.");
+
   if (isLoading) {
-    return <div className="mx-auto max-w-3xl px-4 py-16 text-center text-sm text-gray-500">Loading order…</div>;
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <LoadingState message="Loading order…" />
+      </div>
+    );
   }
 
   if (isError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <p className="text-sm text-gray-500">Couldn't load this order.</p>
-        <button type="button" onClick={() => refetch()} className="mt-2 text-sm underline">
-          Try again
-        </button>
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <ErrorState message="Couldn't load this order." onRetry={refetch} />
       </div>
     );
   }

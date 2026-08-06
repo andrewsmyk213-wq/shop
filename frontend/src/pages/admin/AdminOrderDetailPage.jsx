@@ -1,7 +1,10 @@
 import { Link, useParams } from "react-router-dom";
+import ErrorState from "../../components/ErrorState.jsx";
+import LoadingState from "../../components/LoadingState.jsx";
 import { useAdminOrderQuery } from "../../features/admin/orders/useAdminOrder.js";
 import OrderStatusBadge from "../../features/orders/components/OrderStatusBadge.jsx";
 import OrderStatusSelect from "../../features/admin/orders/components/OrderStatusSelect.jsx";
+import { usePageMeta } from "../../hooks/usePageMeta.js";
 
 function formatPrice(cents, currency) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format(cents / 100);
@@ -21,19 +24,14 @@ function AdminOrderDetailPage() {
   const { id } = useParams();
   const { data: order, isLoading, isError, refetch } = useAdminOrderQuery(id);
 
+  usePageMeta(order ? `Admin · Order #${order.id}` : "Admin · Order", "Manage a customer's order and status.");
+
   if (isLoading) {
-    return <p className="py-8 text-center text-sm text-gray-500">Loading order…</p>;
+    return <LoadingState message="Loading order…" />;
   }
 
   if (isError) {
-    return (
-      <div className="py-8 text-center">
-        <p className="text-sm text-gray-500">Couldn't load this order.</p>
-        <button type="button" onClick={() => refetch()} className="mt-2 text-sm underline">
-          Try again
-        </button>
-      </div>
-    );
+    return <ErrorState message="Couldn't load this order." onRetry={refetch} />;
   }
 
   return (

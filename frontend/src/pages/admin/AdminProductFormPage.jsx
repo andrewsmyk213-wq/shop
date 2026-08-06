@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { fetchCategories } from "../../api/categories.js";
+import ErrorState from "../../components/ErrorState.jsx";
+import LoadingState from "../../components/LoadingState.jsx";
 import {
   useAdminProductQuery,
   useCreateProductMutation,
@@ -10,6 +12,7 @@ import {
 } from "../../features/admin/products/useAdminProduct.js";
 import VariantEditor from "../../features/admin/products/components/VariantEditor.jsx";
 import ImageEditor from "../../features/admin/products/components/ImageEditor.jsx";
+import { usePageMeta } from "../../hooks/usePageMeta.js";
 
 const EMPTY_FORM = {
   name: "",
@@ -55,6 +58,8 @@ function AdminProductFormPage() {
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState(null);
+
+  usePageMeta(isNew ? "Admin · New product" : "Admin · Edit product", "Manage product details, variants, and images.");
 
   useEffect(() => {
     if (productQuery.data) setForm(productToForm(productQuery.data));
@@ -102,18 +107,11 @@ function AdminProductFormPage() {
   }
 
   if (!isNew && productQuery.isLoading) {
-    return <p className="py-8 text-center text-sm text-gray-500">Loading product…</p>;
+    return <LoadingState message="Loading product…" />;
   }
 
   if (!isNew && productQuery.isError) {
-    return (
-      <div className="py-8 text-center">
-        <p className="text-sm text-gray-500">Couldn't load this product.</p>
-        <button type="button" onClick={() => productQuery.refetch()} className="mt-2 text-sm underline">
-          Try again
-        </button>
-      </div>
-    );
+    return <ErrorState message="Couldn't load this product." onRetry={() => productQuery.refetch()} />;
   }
 
   const categoryOptions = categoriesQuery.data ? flattenCategories(categoriesQuery.data) : [];
@@ -126,22 +124,22 @@ function AdminProductFormPage() {
       <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-sm font-medium">Name</label>
-          <input value={form.name} onChange={set("name")} className="mt-1 w-full rounded border px-3 py-2 text-sm" />
+          <input value={form.name} onChange={set("name")} className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm" />
         </div>
         <div>
           <label className="block text-sm font-medium">Slug</label>
-          <input value={form.slug} onChange={set("slug")} className="mt-1 w-full rounded border px-3 py-2 text-sm" />
+          <input value={form.slug} onChange={set("slug")} className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm" />
         </div>
         <div>
           <label className="block text-sm font-medium">Brand</label>
-          <input value={form.brand} onChange={set("brand")} className="mt-1 w-full rounded border px-3 py-2 text-sm" />
+          <input value={form.brand} onChange={set("brand")} className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm" />
         </div>
         <div>
           <label className="block text-sm font-medium">Category</label>
           <select
             value={form.category_id}
             onChange={set("category_id")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="">Select a category</option>
             {categoryOptions.map((option) => (
@@ -158,7 +156,7 @@ function AdminProductFormPage() {
             min="0"
             value={form.price_cents}
             onChange={set("price_cents")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -167,7 +165,7 @@ function AdminProductFormPage() {
             value={form.currency}
             onChange={set("currency")}
             maxLength={3}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm uppercase"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm uppercase"
           />
         </div>
         <div className="sm:col-span-2">
@@ -176,7 +174,7 @@ function AdminProductFormPage() {
             value={form.description}
             onChange={set("description")}
             rows={4}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
         </div>
         <div className="flex items-center gap-2">
@@ -192,7 +190,7 @@ function AdminProductFormPage() {
           <button
             type="submit"
             disabled={createMutation.isPending || updateMutation.isPending}
-            className="rounded bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className="rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
           >
             {isNew ? "Create product" : "Save changes"}
           </button>

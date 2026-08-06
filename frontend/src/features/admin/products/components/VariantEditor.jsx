@@ -30,7 +30,7 @@ function VariantRow({ variant, productId }) {
           value={stock}
           onChange={(e) => setStock(e.target.value)}
           onBlur={handleStockBlur}
-          className="w-20 rounded border px-2 py-1 text-sm"
+          className="w-20 rounded border border-gray-300 px-2 py-1 text-sm"
         />
       </td>
       <td className="px-4 py-2 text-right">
@@ -111,15 +111,15 @@ function VariantEditor({ productId, variants }) {
       <form onSubmit={handleAdd} className="mt-3 flex flex-wrap items-end gap-2">
         <div>
           <label className="block text-xs font-medium text-gray-600">SKU</label>
-          <input value={newVariant.sku} onChange={set("sku")} className="w-32 rounded border px-2 py-1 text-sm" />
+          <input value={newVariant.sku} onChange={set("sku")} className="w-32 rounded border border-gray-300 px-2 py-1 text-sm" />
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600">Size</label>
-          <input value={newVariant.size} onChange={set("size")} className="w-20 rounded border px-2 py-1 text-sm" />
+          <input value={newVariant.size} onChange={set("size")} className="w-20 rounded border border-gray-300 px-2 py-1 text-sm" />
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600">Color</label>
-          <input value={newVariant.color} onChange={set("color")} className="w-28 rounded border px-2 py-1 text-sm" />
+          <input value={newVariant.color} onChange={set("color")} className="w-28 rounded border border-gray-300 px-2 py-1 text-sm" />
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600">Color hex</label>
@@ -127,7 +127,7 @@ function VariantEditor({ productId, variants }) {
             value={newVariant.color_hex}
             onChange={set("color_hex")}
             placeholder="#000000"
-            className="w-24 rounded border px-2 py-1 text-sm"
+            className="w-24 rounded border border-gray-300 px-2 py-1 text-sm"
           />
         </div>
         <div>
@@ -137,13 +137,13 @@ function VariantEditor({ productId, variants }) {
             min="0"
             value={newVariant.stock_quantity}
             onChange={set("stock_quantity")}
-            className="w-20 rounded border px-2 py-1 text-sm"
+            className="w-20 rounded border border-gray-300 px-2 py-1 text-sm"
           />
         </div>
         <button
           type="submit"
           disabled={createMutation.isPending}
-          className="rounded border border-black px-3 py-1.5 text-sm font-medium disabled:opacity-50"
+          className="rounded border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
         >
           Add variant
         </button>

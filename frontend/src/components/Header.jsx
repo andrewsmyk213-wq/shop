@@ -20,8 +20,9 @@ function Header() {
 
   return (
     <header className="border-b border-gray-200">
-      <div className="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between gap-6">
-        <Link to="/" className="text-xl font-bold tracking-tight">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
+        <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
+          <span className="flex h-7 w-7 items-center justify-center rounded bg-black text-sm text-white">S</span>
           SHOP
         </Link>
 
@@ -37,7 +38,7 @@ function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4 text-sm">
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm">
           {user ? (
             <>
               {user.is_admin && (
@@ -48,7 +49,7 @@ function Header() {
               <Link to="/orders" className="text-gray-700 hover:text-black">
                 Orders
               </Link>
-              <span className="text-gray-700">{user.full_name}</span>
+              <span className="hidden text-gray-700 sm:inline">{user.full_name}</span>
               <button
                 type="button"
                 onClick={handleLogout}

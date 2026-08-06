@@ -20,7 +20,7 @@ function CardForm({ values, onChange }) {
             type="text"
             value={values.nameOnCard}
             onChange={set("nameOnCard")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -35,7 +35,7 @@ function CardForm({ values, onChange }) {
             placeholder="4242 4242 4242 4242"
             value={values.cardNumber}
             onChange={set("cardNumber")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm font-mono"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm font-mono"
           />
         </div>
 
@@ -49,7 +49,7 @@ function CardForm({ values, onChange }) {
             placeholder="12/30"
             value={values.expiry}
             onChange={set("expiry")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -64,7 +64,7 @@ function CardForm({ values, onChange }) {
             placeholder="123"
             value={values.cvc}
             onChange={set("cvc")}
-            className="mt-1 w-full rounded border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
           />
         </div>
       </div>

@@ -63,7 +63,7 @@ function ImageEditor({ productId, images, variants }) {
                 onClick={() => move(index, -1)}
                 disabled={index === 0 || reorderMutation.isPending}
                 aria-label="Move up"
-                className="h-6 w-6 rounded border text-xs disabled:opacity-30"
+                className="h-6 w-6 rounded border border-gray-300 text-xs hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-transparent"
               >
                 ↑
               </button>
@@ -72,7 +72,7 @@ function ImageEditor({ productId, images, variants }) {
                 onClick={() => move(index, 1)}
                 disabled={index === sorted.length - 1 || reorderMutation.isPending}
                 aria-label="Move down"
-                className="h-6 w-6 rounded border text-xs disabled:opacity-30"
+                className="h-6 w-6 rounded border border-gray-300 text-xs hover:bg-gray-50 disabled:opacity-30 disabled:hover:bg-transparent"
               >
                 ↓
               </button>
@@ -99,16 +99,16 @@ function ImageEditor({ productId, images, variants }) {
             value={newImage.url}
             onChange={set("url")}
             placeholder="https://…"
-            className="w-full rounded border px-2 py-1 text-sm"
+            className="w-full rounded border border-gray-300 px-2 py-1 text-sm"
           />
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600">Alt text</label>
-          <input value={newImage.alt_text} onChange={set("alt_text")} className="w-40 rounded border px-2 py-1 text-sm" />
+          <input value={newImage.alt_text} onChange={set("alt_text")} className="w-40 rounded border border-gray-300 px-2 py-1 text-sm" />
         </div>
         <div>
           <label className="block text-xs font-medium text-gray-600">Variant (optional)</label>
-          <select value={newImage.variant_id} onChange={set("variant_id")} className="rounded border px-2 py-1 text-sm">
+          <select value={newImage.variant_id} onChange={set("variant_id")} className="rounded border border-gray-300 px-2 py-1 text-sm">
             <option value="">None</option>
             {variants.map((variant) => (
               <option key={variant.id} value={variant.id}>
@@ -120,7 +120,7 @@ function ImageEditor({ productId, images, variants }) {
         <button
           type="submit"
           disabled={addMutation.isPending}
-          className="rounded border border-black px-3 py-1.5 text-sm font-medium disabled:opacity-50"
+          className="rounded border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
         >
           Add image
         </button>

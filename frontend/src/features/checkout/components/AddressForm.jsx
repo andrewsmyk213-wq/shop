@@ -14,7 +14,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.full_name}
           onChange={set("full_name")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -27,7 +27,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.line1}
           onChange={set("line1")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -40,7 +40,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.line2}
           onChange={set("line2")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -53,7 +53,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.city}
           onChange={set("city")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -66,7 +66,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.state}
           onChange={set("state")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -79,7 +79,7 @@ function AddressForm({ values, onChange }) {
           type="text"
           value={values.postal_code}
           onChange={set("postal_code")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
 
@@ -94,7 +94,7 @@ function AddressForm({ values, onChange }) {
           placeholder="US"
           value={values.country}
           onChange={set("country")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm uppercase"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm uppercase"
         />
       </div>
 
@@ -107,7 +107,7 @@ function AddressForm({ values, onChange }) {
           type="tel"
           value={values.phone}
           onChange={set("phone")}
-          className="mt-1 w-full rounded border px-3 py-2 text-sm"
+          className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
     </div>

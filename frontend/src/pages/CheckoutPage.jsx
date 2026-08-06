@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import ErrorState from "../components/ErrorState.jsx";
+import LoadingState from "../components/LoadingState.jsx";
 import { useCart } from "../features/cart/useCart.js";
 import { useAddressesQuery, useCreateAddressMutation } from "../features/checkout/useAddresses.js";
 import { useCreateOrderMutation } from "../features/checkout/useCreateOrderMutation.js";
@@ -8,6 +10,7 @@ import AddressSelector from "../features/checkout/components/AddressSelector.jsx
 import { EMPTY_ADDRESS_FORM, addressFormError } from "../features/checkout/components/AddressForm.jsx";
 import CardForm, { EMPTY_CARD_FORM, cardFormError } from "../features/checkout/components/CardForm.jsx";
 import OrderSummary from "../features/checkout/components/OrderSummary.jsx";
+import { usePageMeta } from "../hooks/usePageMeta.js";
 
 function CheckoutPage() {
   const navigate = useNavigate();
@@ -21,6 +24,8 @@ function CheckoutPage() {
   const [card, setCard] = useState(EMPTY_CARD_FORM);
   const [formError, setFormError] = useState(null);
   const [phase, setPhase] = useState("form");
+
+  usePageMeta("Checkout", "Review your order, shipping address, and payment.");
 
   useEffect(() => {
     if (!addressesQuery.data) return;
@@ -83,39 +88,42 @@ function CheckoutPage() {
   }
 
   if (cartLoading || addressesQuery.isLoading) {
-    return <div className="mx-auto max-w-3xl px-4 py-16 text-center text-sm text-gray-500">Loading checkout…</div>;
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <LoadingState message="Loading checkout…" />
+      </div>
+    );
   }
 
   if (cartError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <p className="text-sm text-gray-500">Couldn't load your cart.</p>
-        <button type="button" onClick={() => refetch()} className="mt-2 text-sm underline">
-          Try again
-        </button>
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <ErrorState message="Couldn't load your cart." onRetry={refetch} />
       </div>
     );
   }
 
   if (addressesQuery.isError) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <p className="text-sm text-gray-500">Couldn't load your saved addresses.</p>
-        <button type="button" onClick={() => addressesQuery.refetch()} className="mt-2 text-sm underline">
-          Try again
-        </button>
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <ErrorState message="Couldn't load your saved addresses." onRetry={() => addressesQuery.refetch()} />
       </div>
     );
   }
 
   if (items.length === 0 && phase === "form") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <p className="text-lg font-medium text-gray-700">Your cart is empty</p>
-        <p className="mt-1 text-sm text-gray-500">Add some items to your cart before checking out.</p>
-        <Link to="/" className="mt-4 inline-block text-sm font-medium underline">
-          Continue shopping
-        </Link>
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 py-24 text-center">
+          <p className="text-lg font-medium text-gray-700">Your cart is empty</p>
+          <p className="mt-1 text-sm text-gray-500">Add some items to your cart before checking out.</p>
+          <Link
+            to="/"
+            className="mt-4 rounded border border-gray-300 px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
+          >
+            Continue shopping
+          </Link>
+        </div>
       </div>
     );
   }
@@ -136,7 +144,10 @@ function CheckoutPage() {
         <p className="mt-1 text-sm text-gray-500">
           Your card was declined and your order was not completed. No charge was made.
         </p>
-        <Link to="/" className="mt-4 inline-block text-sm font-medium underline">
+        <Link
+          to="/"
+          className="mt-4 inline-block rounded border border-gray-300 px-4 py-2.5 text-sm font-medium hover:bg-gray-50"
+        >
           Back to shop
         </Link>
       </div>
@@ -167,7 +178,7 @@ function CheckoutPage() {
 
           <button
             type="submit"
-            className="w-full rounded bg-black py-2.5 text-sm font-medium text-white sm:w-auto sm:px-8"
+            className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 sm:w-auto sm:px-8"
           >
             Place order
           </button>

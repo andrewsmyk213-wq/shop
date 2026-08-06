@@ -100,7 +100,7 @@ function VariantPicker({ product, variants }) {
         type="button"
         disabled={!selectedColor || !selectedSize || status === "pending"}
         onClick={handleAddToCart}
-        className="w-full rounded bg-black py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded bg-black px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {status === "pending" ? "Adding…" : status === "added" ? "Added ✓" : "Add to cart"}
       </button>

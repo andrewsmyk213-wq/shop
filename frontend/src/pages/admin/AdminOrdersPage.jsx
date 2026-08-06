@@ -1,7 +1,11 @@
 import { useState } from "react";
+import EmptyState from "../../components/EmptyState.jsx";
+import ErrorState from "../../components/ErrorState.jsx";
+import LoadingState from "../../components/LoadingState.jsx";
 import { useAdminOrdersQuery } from "../../features/admin/orders/useAdminOrdersQuery.js";
 import AdminOrdersTable from "../../features/admin/orders/components/AdminOrdersTable.jsx";
 import Pagination from "../../features/catalog/components/Pagination.jsx";
+import { usePageMeta } from "../../hooks/usePageMeta.js";
 
 const PAGE_SIZE = 20;
 
@@ -26,6 +30,8 @@ function AdminOrdersPage() {
     offset: (page - 1) * PAGE_SIZE,
   });
 
+  usePageMeta("Admin · Orders", "View and manage all customer orders.");
+
   function handleStatusChange(event) {
     setStatus(event.target.value);
     setPage(1);
@@ -34,7 +40,11 @@ function AdminOrdersPage() {
   return (
     <div>
       <div className="mb-4">
-        <select value={status} onChange={handleStatusChange} className="rounded border px-3 py-2 text-sm">
+        <select
+          value={status}
+          onChange={handleStatusChange}
+          className="rounded border border-gray-300 px-3 py-2 text-sm"
+        >
           {STATUS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -43,19 +53,12 @@ function AdminOrdersPage() {
         </select>
       </div>
 
-      {isLoading && <p className="py-8 text-center text-sm text-gray-500">Loading orders…</p>}
+      {isLoading && <LoadingState message="Loading orders…" />}
 
-      {isError && (
-        <div className="py-8 text-center">
-          <p className="text-sm text-gray-500">Couldn't load orders.</p>
-          <button type="button" onClick={() => refetch()} className="mt-2 text-sm underline">
-            Try again
-          </button>
-        </div>
-      )}
+      {isError && <ErrorState message="Couldn't load orders." onRetry={refetch} />}
 
       {!isLoading && !isError && data.items.length === 0 && (
-        <p className="py-8 text-center text-sm text-gray-500">No orders match.</p>
+        <EmptyState title="No orders match" message="Try a different status filter." />
       )}
 
       {!isLoading && !isError && data.items.length > 0 && (

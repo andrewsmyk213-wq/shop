@@ -20,7 +20,7 @@ function ImageGallery({ images, productName }) {
       </div>
 
       {sorted.length > 1 && (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex gap-2 overflow-x-auto">
           {sorted.map((image, index) => (
             <button
               key={`${image.url}-${index}`}
@@ -28,7 +28,7 @@ function ImageGallery({ images, productName }) {
               onClick={() => setActiveIndex(index)}
               aria-label={`Show image ${index + 1}`}
               className={[
-                "h-16 w-16 overflow-hidden rounded border-2",
+                "h-16 w-16 flex-shrink-0 overflow-hidden rounded border-2",
                 index === activeIndex ? "border-black" : "border-transparent hover:border-gray-300",
               ].join(" ")}
             >

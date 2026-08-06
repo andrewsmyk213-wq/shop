@@ -44,7 +44,7 @@ function OrderStatusSelect({ orderId, currentStatus }) {
       <select
         value={selected}
         onChange={(e) => setSelected(e.target.value)}
-        className="rounded border px-2 py-1.5 text-sm"
+        className="rounded border border-gray-300 px-2 py-1.5 text-sm"
       >
         {options.map((status) => (
           <option key={status} value={status}>
@@ -55,7 +55,7 @@ function OrderStatusSelect({ orderId, currentStatus }) {
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+        className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
       >
         Update status
       </button>

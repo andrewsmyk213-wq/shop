@@ -7,7 +7,7 @@ function Pagination({ page, pageSize, total, onPageChange }) {
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="rounded border px-3 py-1 text-sm disabled:opacity-40"
+        className="rounded border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
       >
         Previous
       </button>
@@ -18,7 +18,7 @@ function Pagination({ page, pageSize, total, onPageChange }) {
         type="button"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
-        className="rounded border px-3 py-1 text-sm disabled:opacity-40"
+        className="rounded border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
       >
         Next
       </button>
