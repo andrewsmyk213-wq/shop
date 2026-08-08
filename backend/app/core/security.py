@@ -69,13 +69,16 @@ def decode_token(token: str, expected_type: str) -> int | None:
 
 
 def set_auth_cookies(response: Response, access_token: str, refresh_token: str) -> None:
+    # Cross-site deploys (frontend and backend on different domains) need
+    # SameSite=None, which browsers only honor when Secure is also set.
+    samesite = "none" if settings.cookie_secure else "lax"
     response.set_cookie(
         ACCESS_COOKIE_NAME,
         access_token,
         max_age=settings.access_token_expire_minutes * 60,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=samesite,
         path="/",
     )
     response.set_cookie(
@@ -84,7 +87,7 @@ def set_auth_cookies(response: Response, access_token: str, refresh_token: str) 
         max_age=settings.refresh_token_expire_days * 86400,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=samesite,
         path="/",
     )
 
