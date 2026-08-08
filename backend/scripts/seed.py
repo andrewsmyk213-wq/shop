@@ -7,6 +7,7 @@ duplicate data.
 
 import asyncio
 import random
+import secrets
 import sys
 from pathlib import Path
 
@@ -454,22 +455,32 @@ async def get_or_create(session: AsyncSession, model, defaults: dict | None = No
     return instance, True
 
 
-async def seed_users(session: AsyncSession) -> None:
-    password_hash = pwd_context.hash("demo1234")
-    for email, full_name, is_admin in [
-        ("admin@demo.com", "Admin User", True),
-        ("demo@demo.com", "Demo User", False),
-    ]:
-        await get_or_create(
-            session,
-            User,
-            email=email,
-            defaults={
-                "hashed_password": password_hash,
-                "full_name": full_name,
-                "is_admin": is_admin,
-            },
-        )
+async def seed_users(session: AsyncSession) -> str | None:
+    """Seed demo users. Returns the generated admin password if the admin
+    user was newly created, or None if it already existed (existing
+    passwords are never overwritten)."""
+    admin_password = secrets.token_urlsafe(18)
+    _, admin_created = await get_or_create(
+        session,
+        User,
+        email="admin@demo.com",
+        defaults={
+            "hashed_password": pwd_context.hash(admin_password),
+            "full_name": "Admin User",
+            "is_admin": True,
+        },
+    )
+    await get_or_create(
+        session,
+        User,
+        email="demo@demo.com",
+        defaults={
+            "hashed_password": pwd_context.hash("demo1234"),
+            "full_name": "Demo User",
+            "is_admin": False,
+        },
+    )
+    return admin_password if admin_created else None
 
 
 async def seed_categories(session: AsyncSession) -> dict[str, Category]:
@@ -548,7 +559,7 @@ async def seed_products(session: AsyncSession, categories: dict[str, Category]) 
 
 async def main() -> None:
     async with async_session_maker() as session:
-        await seed_users(session)
+        admin_password = await seed_users(session)
         categories = await seed_categories(session)
         await seed_products(session, categories)
         await session.commit()
@@ -563,6 +574,10 @@ async def main() -> None:
         f"Seed complete: {len(user_count)} users, {len(product_count)} products, "
         f"{len(variant_count)} variants, {len(image_count)} images."
     )
+    if admin_password:
+        print(f"admin@demo.com password (save now, shown only once): {admin_password}")
+    else:
+        print("admin@demo.com already existed; password left unchanged.")
 
 
 if __name__ == "__main__":
