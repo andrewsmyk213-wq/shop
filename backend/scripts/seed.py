@@ -38,11 +38,6 @@ COLORS = [
     ("Tan", "#C2A878"),
 ]
 
-IMAGE_POOL = [
-    f"https://picsum.photos/id/{i}/800/800"
-    for i in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220)
-]
-
 CATEGORY_TREE = [
     (
         "men",
@@ -526,15 +521,24 @@ async def seed_variants(session: AsyncSession, product: Product, kind: str) -> N
 
 
 async def seed_images(session: AsyncSession, product: Product) -> None:
-    urls = RNG.sample(IMAGE_POOL, k=RNG.choice([2, 3]))
-    for position, url in enumerate(urls):
-        await get_or_create(
-            session,
-            ProductImage,
-            product_id=product.id,
-            url=url,
-            defaults={"alt_text": f"{product.name} product photo", "position": position},
-        )
+    """Attach the catalog image and remove the old Picsum placeholders."""
+    image_url = f"/products/{product.slug}.webp"
+    image, _ = await get_or_create(
+        session,
+        ProductImage,
+        product_id=product.id,
+        url=image_url,
+        defaults={"alt_text": f"{product.name} product photo", "position": 0},
+    )
+    image.alt_text = f"{product.name} product photo"
+    image.position = 0
+
+    result = await session.execute(
+        select(ProductImage).where(ProductImage.product_id == product.id)
+    )
+    for existing_image in result.scalars():
+        if existing_image.url.startswith("https://picsum.photos/"):
+            await session.delete(existing_image)
 
 
 async def seed_products(session: AsyncSession, categories: dict[str, Category]) -> None:
