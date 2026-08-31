@@ -4,6 +4,8 @@ A full-stack clothing & footwear e-commerce store — browsing, cart, checkout, 
 
 **Live demo:** https://frontend-umber-one-65.vercel.app
 
+**Production API:** https://shop-backend-kappa-lac.vercel.app
+
 ## Screenshots
 
 | Catalog | Product | Checkout | Admin |
@@ -16,7 +18,7 @@ A full-stack clothing & footwear e-commerce store — browsing, cart, checkout, 
 
 **Frontend** — React 18 + Vite (JavaScript, no TypeScript), React Router, TanStack Query, Zustand, Tailwind CSS
 
-**Infra** — Vercel (frontend), Railway (backend, Docker), Neon (Postgres)
+**Infra** — Vercel (frontend and FastAPI backend), Neon (Postgres)
 
 ## Features
 
